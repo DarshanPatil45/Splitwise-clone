@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Splitwise-inspired green theme */
+    --background: 0 0% 97%;
+    --foreground: 220 15% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+
+    /* Splitwise signature green */
+    --primary: 161 50% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 94%;
+    --secondary-foreground: 220 15% 30%;
+
+    --muted: 220 10% 94%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 161 40% 90%;
+    --accent-foreground: 161 50% 35%;
+
+    /* Orange for "you owe" */
+    --destructive: 25 95% 53%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success green for "owes you" */
+    --success: 161 50% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 161 50% 56%;
+
+    --radius: 0.75rem;
+
+    /* Custom variables */
+    --owe-color: 25 95% 53%;
+    --owed-color: 161 50% 45%;
+    --neutral-color: 220 10% 50%;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 15% 30%;
+    --sidebar-primary: 161 50% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 161 40% 95%;
+    --sidebar-accent-foreground: 161 50% 35%;
+    --sidebar-border: 220 13% 90%;
+    --sidebar-ring: 161 50% 56%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 20% 13%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 20% 13%;
+    --popover-foreground: 220 10% 95%;
+
+    --primary: 161 50% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 220 10% 90%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 161 30% 20%;
+    --accent-foreground: 161 50% 70%;
+
+    --destructive: 25 90% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 161 50% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 161 50% 50%;
+
+    --owe-color: 25 90% 55%;
+    --owed-color: 161 50% 50%;
+
+    --sidebar-background: 220 20% 12%;
+    --sidebar-foreground: 220 10% 90%;
+    --sidebar-primary: 161 50% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 161 30% 18%;
+    --sidebar-accent-foreground: 161 50% 70%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 161 50% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Lato', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .balance-positive {
+    @apply text-[hsl(var(--owed-color))];
+  }
+
+  .balance-negative {
+    @apply text-[hsl(var(--owe-color))];
+  }
+
+  .balance-neutral {
+    @apply text-muted-foreground;
+  }
+
+  .expense-card {
+    @apply bg-card rounded-lg shadow-sm border border-border/50 p-4 transition-all duration-200 hover:shadow-md;
+  }
+
+  .group-avatar {
+    @apply w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-semibold;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(10px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0; 
+      transform: scale(0.95); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  .smooth-transition {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .hover-lift {
+    @apply smooth-transition hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  .card-glow {
+    @apply shadow-soft hover:shadow-elevated smooth-transition;
+  }
+
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSlow 2s ease-in-out infinite;
+  }
+}
